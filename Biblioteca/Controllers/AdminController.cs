@@ -4,8 +4,9 @@ using Biblioteca.Services;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
-public class AdminController(LibraryContext db, RecommenderTrainer trainer) : Controller
+public class AdminController(LibraryContext db, RecommenderTrainer trainer, DocumentIndex index) : Controller
 {
+    public IActionResult RagIndex() => View(index);
     public async Task<IActionResult> Index()
     {
         ViewBag.Ratings = await db.Rating.CountAsync();

@@ -1,0 +1,19 @@
+﻿@model DocumentIndex
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Index</h1>
+
+<table class="table table-bordered w-auto">
+    <tr><th>Model de embeddings</th><td>@Model.Model</td></tr>
+    <tr><th>Dimensiunea vectorilor</th><td>@Model.Dimensions</td></tr>
+    <tr><th>Prefixe</th><td>@(Model.UsePrefixes ? "da" : "nu")</td></tr>
+    <tr><th>Prefix întrebare</th><td><code>@(Model.QueryPrefix == "" ? "—" : Model.QueryPrefix)</code></td></tr>
+    <tr><th>Prefix document</th><td><code>@(Model.DocumentPrefix == "" ? "—" : Model.DocumentPrefix)</code></td></tr>
+    <tr><th>Strategie de chunking</th><td>@DocumentIndex.ChunkMode</td></tr>
+    <tr><th>Fragmente din regulament</th><td>@Model.RegulamentCount</td></tr>
+    <tr><th>Cărți indexate</th><td>@Model.BookCount</td></tr>
+</table>
+
+<a asp-action="Index">Înapoi la Administrare</a>

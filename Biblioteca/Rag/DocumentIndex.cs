@@ -14,11 +14,25 @@ public class DocumentIndex
     public const string ChunkMode = "sectiuni";          // "document" | "sectiuni" | "propozitii"
 
     private readonly VectorStoreCollection<string, DocumentChunk> _collection;
+    private readonly IEmbeddingGenerator<string, Embedding<float>> _embeddings;
     private readonly ILogger<DocumentIndex> _log;
 
-    public DocumentIndex(IEmbeddingGenerator<string, Embedding<float>> embeddings, ILogger<DocumentIndex> log)
+    public string Model { get; }
+    public bool UsePrefixes { get; }
+    public int Dimensions { get; private set; }
+    public int RegulamentCount { get; private set; }
+    public int BookCount { get; private set; }
+
+    private bool IsNomic => Model.StartsWith("nomic", StringComparison.OrdinalIgnoreCase);
+    public string QueryPrefix => !UsePrefixes ? "" : IsNomic ? "search_query: " : "task: search result | query: ";
+    public string DocumentPrefix => !UsePrefixes ? "" : IsNomic ? "search_document: " : "title: none | text: ";
+
+    public DocumentIndex(IEmbeddingGenerator<string, Embedding<float>> embeddings, ILogger<DocumentIndex> log, IConfiguration config)
     {
         _log = log;
+        _embeddings = embeddings;
+        Model = config["Embeddings:Model"] ?? "embeddinggemma";
+        UsePrefixes = config.GetValue<bool>("Embeddings:Prefixes");
         var store = new InMemoryVectorStore(new() { EmbeddingGenerator = embeddings });
         _collection = store.GetCollection<string, DocumentChunk>("biblioteca");
     }
@@ -28,6 +42,7 @@ public class DocumentIndex
     public async Task BuildAsync(LibraryContext db, string regulamentPath, CancellationToken ct = default)
     {
         await _collection.EnsureCollectionExistsAsync(ct);
+        Dimensions = (await _embeddings.GenerateAsync(["test"], cancellationToken: ct))[0].Vector.Length;
 
         // 1 · regulamentul, împărțit în fragmente
         var parts = Chunker.Split(await File.ReadAllTextAsync(regulamentPath, ct), ChunkMode);
@@ -39,7 +54,7 @@ public class DocumentIndex
                 Source = "regulament",
                 Title = parts[i].Title,
                 Text = parts[i].Text,
-                Embedding = parts[i].Text                  // din acest text se calculează vectorul
+                Embedding = DocumentPrefix + parts[i].Text                // din acest text se calculează vectorul
             }, ct);
         }
 
@@ -67,6 +82,8 @@ public class DocumentIndex
             }, ct);
         }
 
+        RegulamentCount = parts.Count;
+        BookCount = books.Count;
         Count = parts.Count + books.Count;
         _log.LogInformation("RAG: {Parts} fragmente din regulament ({Mode}) + {Books} cărți indexate.",
             parts.Count, ChunkMode, books.Count);
@@ -79,7 +96,7 @@ public class DocumentIndex
             : new VectorSearchOptions<DocumentChunk> { Filter = c => c.Source == source };
 
         var hits = new List<DocumentHit>();
-        await foreach (var r in _collection.SearchAsync(query, top, options, ct))
+        await foreach (var r in _collection.SearchAsync(QueryPrefix + query, top, options, ct))
             hits.Add(new DocumentHit(r.Record.Source, r.Record.Title, r.Record.Text,
                                      Math.Round(r.Score ?? 0, 3)));
         return hits;

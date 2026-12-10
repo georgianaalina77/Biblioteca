@@ -1,0 +1,94 @@
+@host = https://localhost:7029
+### 1. 
+GET {{host}}/api/v2/books
+
+### 2. 
+GET {{host}}/api/v2/books?genre=SF
+
+### 3. 
+GET {{host}}/api/v2/books?genre=SF&page=2
+
+### 4. 
+GET {{host}}/api/v2/books/3
+
+### 5. 
+GET {{host}}/api/v2/books/999
+
+### 6. 
+POST {{host}}/api/v2/books
+Content-Type: application/json
+
+{ "title": "Carte de test", "price": 25 }
+
+### 7. Trimiteți EXACT aceeași cerere încă o dată
+POST {{host}}/api/v2/books
+Content-Type: application/json
+
+{ "title": "Carte de test", "price": 25 }
+
+### 8. (înlocuiți 41 cu ID-ul vostru de la cererea 6)
+PATCH {{host}}/api/v2/books/41
+Content-Type: application/json
+
+{ "price": 30 }
+
+### 9. (înlocuiți 41 cu ID-ul vostru de la cererea 6)
+DELETE {{host}}/api/v2/books/41
+
+### 10. Trimiteți EXACT aceeași cerere încă o dată
+DELETE {{host}}/api/v2/books/41
+
+### 11. 
+POST {{host}}/api/v2/books
+Content-Type: application/json
+
+{ "title": "", "price": -5 }
+
+
+### 2-controller. doar cărțile SF (controller)
+GET {{host}}/api/books?genre=SF
+
+### 4-controller. cartea 3 (controller)
+GET {{host}}/api/books/3
+
+### 5-controller. cartea 999 (controller)
+GET {{host}}/api/books/999
+
+### 12. Doar prețul este greșit
+POST {{host}}/api/v2/books
+Content-Type: application/json
+
+{ "title": "Carte corectă", "price": -5 }
+
+### 13. Preț greșit la modificare
+PATCH {{host}}/api/v2/books/3
+Content-Type: application/json
+
+{ "price": 0 }
+
+### M3-1. pitch pentru cartea 16 (Dune)
+POST {{host}}/api/v2/books/16/pitch
+
+### M3-2. pitch pentru cartea 37 (carte fictivă)
+POST {{host}}/api/v2/books/37/pitch
+
+### M3-3. întrebare liberă
+GET {{host}}/api/v2/ask?q=Ce cărți de Liviu Rebreanu aveți în bibliotecă și sunt disponibile?
+
+### M5-1. cititorul 5
+GET {{host}}/api/v2/readers/5/recommendations
+
+### M5-2. cititorul 5, top 3
+GET {{host}}/api/v2/readers/5/recommendations?top=3
+
+### M5-3. cititorul 999 (regula implicită, R3)
+GET {{host}}/api/v2/readers/999/recommendations
+
+### M5-4. cititorul 999, R1
+GET {{host}}/api/v2/readers/999/recommendations?rule=r1&top=3
+
+### M5-5. cititorul 999, R2
+GET {{host}}/api/v2/readers/999/recommendations?rule=r2&top=3
+
+### M5-6. cititorul 999, R3
+GET {{host}}/api/v2/readers/999/recommendations?rule=r3&top=3

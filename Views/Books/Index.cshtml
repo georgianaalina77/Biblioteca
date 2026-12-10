@@ -1,0 +1,33 @@
+@page
+@model Biblioteca.Models.Book[]
+<h1>Books</h1>
+<p><a asp-action="Create">Create New</a></p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>Title</th>
+            <th>Author</th>
+            <th>Isbn</th>
+            <th>Year Published</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Title</td>
+                <td>@item.Author</td>
+                <td>@item.Isbn</td>
+                <td>@item.YearPublished</td>
+                <td>
+                    <a asp-action="Details" asp-route-id="@item.BookId">Details</a> |
+                    <a asp-action="Edit" asp-route-id="@item.BookId">Edit</a> |
+                    <form asp-action="Delete" asp-route-id="@item.BookId" method="post" style="display:inline-block;">
+                        <input type="submit" value="Delete" onclick="return confirm('Delete this book?')" />
+                    </form>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

@@ -1,0 +1,28 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<OutputType>Exe</OutputType>
+		<TargetFramework>net10.0</TargetFramework>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<Nullable>enable</Nullable>
+	</PropertyGroup>
+
+	<ItemGroup>
+	  <PackageReference Include="Microsoft.Extensions.AI" Version="11.1.0" />
+	  <PackageReference Include="Microsoft.Extensions.AI.OpenAI" Version="11.1.0" />
+	  <PackageReference Include="ModelContextProtocol" Version="2.4.1" />
+	</ItemGroup>
+
+	<!-- Adăugați din NuGet Package Manager (ultima versiune stabilă):
+         ModelContextProtocol
+         Microsoft.Extensions.AI
+         Microsoft.Extensions.AI.OpenAI
+       (pachetul OpenAI vine automat cu Microsoft.Extensions.AI.OpenAI) -->
+
+	<ItemGroup>
+		<None Update="eval.json">
+			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+		</None>
+	</ItemGroup>
+
+</Project>

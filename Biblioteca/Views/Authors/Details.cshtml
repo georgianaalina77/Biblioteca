@@ -1,0 +1,54 @@
+@model Biblioteca.Models.AuthorDetailsViewModel
+@{
+    ViewData["Title"] = "Detalii autor";
+}
+
+<h1>@Model.Author.FullName</h1>
+
+<div>
+    <hr />
+    <dl class="row">
+        <dt class="col-sm-3">Prenume</dt>
+        <dd class="col-sm-9">@Model.Author.FirstName</dd>
+
+        <dt class="col-sm-3">Nume</dt>
+        <dd class="col-sm-9">@Model.Author.LastName</dd>
+
+        <dt class="col-sm-3">Total comenzi</dt>
+        <dd class="col-sm-9">@Model.TotalOrders</dd>
+
+        <dt class="col-sm-3">Cea mai comandată carte</dt>
+        <dd class="col-sm-9">
+            @if (Model.TopBookTitle != null)
+            {
+                @($"{Model.TopBookTitle} ({Model.TopBookOrders} comenzi)")
+            }
+            else
+            {
+                <span>-</span>
+            }
+        </dd>
+    </dl>
+
+    <h4>Cărțile autorului</h4>
+    <table class="table table-sm">
+        <thead>
+            <tr><th>Titlu</th><th>Gen</th><th>Preț</th><th>Comenzi</th></tr>
+        </thead>
+        <tbody>
+            @foreach (var b in Model.Books)
+            {
+                <tr>
+                    <td><a asp-controller="Books" asp-action="Details" asp-route-id="@b.ID">@b.Title</a></td>
+                    <td>@b.Genre</td>
+                    <td>@b.Price.ToString("0.00")</td>
+                    <td>@b.Orders</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+<div>
+    <a asp-action="Edit" asp-route-id="@Model.Author.ID">Edit</a> |
+    <a asp-action="Index">Back to List</a>
+</div>

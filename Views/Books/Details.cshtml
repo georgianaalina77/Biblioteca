@@ -1,0 +1,10 @@
+@page
+@model Biblioteca.Models.Book
+<h1>Book Details</h1>
+<div>
+    <h2>@Model.Title</h2>
+    <p>Author: @Model.Author</p>
+    <p>ISBN: @Model.Isbn</p>
+    <p>Year Published: @Model.YearPublished</p>
+</div>
+<p><a asp-action="Index">Back to List</a></p>

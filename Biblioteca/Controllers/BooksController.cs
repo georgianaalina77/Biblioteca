@@ -10,11 +10,13 @@ public class BooksController : Controller
 {
     private readonly LibraryContext _context;
     private readonly ILogger<BooksController> _logger;
+    private readonly DocumentIndex _index;
 
-    public BooksController(LibraryContext context, ILogger<BooksController> logger)
+    public BooksController(LibraryContext context, ILogger<BooksController> logger, DocumentIndex index)
     {
         _context = context;
         _logger = logger;
+        _index = index;
     }
 
     // GET: BOOKS
@@ -103,6 +105,7 @@ public class BooksController : Controller
         {
             _context.Add(book);
             await _context.SaveChangesAsync();
+            await _index.IndexBookAsync(_context, book.ID);
             return RedirectToAction(nameof(Index));
         }
         ViewData["AuthorID"] = new SelectList(_context.Author.OrderBy(a => a.LastName), "ID", "FullName", book.AuthorID);
@@ -152,9 +155,10 @@ public class BooksController : Controller
         if (bookToUpdate == null) return NotFound();
 
         if (await TryUpdateModelAsync(bookToUpdate, "",
-                b => b.Title, b => b.Price, b => b.AuthorID, b => b.GenreID))
+                b => b.Title, b => b.Price, b => b.AuthorID, b => b.GenreID, b => b.Description))
         {
             await _context.SaveChangesAsync();
+            await _index.IndexBookAsync(_context, bookToUpdate.ID);
             return RedirectToAction(nameof(Index));
         }
         ViewData["AuthorID"] = new SelectList(_context.Author.OrderBy(a => a.LastName), "ID", "FullName", bookToUpdate.AuthorID);
@@ -191,6 +195,7 @@ public class BooksController : Controller
         }
 
         await _context.SaveChangesAsync();
+        if (id.HasValue) await _index.RemoveBookAsync(id.Value);
         return RedirectToAction(nameof(Index));
     }
 

@@ -31,6 +31,9 @@ switch (Console.ReadLine())
     default: await Agent(); break;
 }
 
+Console.WriteLine("\nApăsați Enter pentru a închide...");
+Console.ReadLine();
+
 // I8 
 async Task CautareDocumente()
 {

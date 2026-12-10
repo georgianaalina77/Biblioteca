@@ -1,0 +1,192 @@
+{
+  "configuration": "C2-gemma-cu-prefixe",
+  "timestampUtc": "2026-12-10T23:10:41.7260120Z",
+  "machine": "DESKTOP-I2KPRJ1",
+  "commit": "75792a1",
+  "questions": 30,
+  "recallAt1": 0.9,
+  "recallAt3": 0.9,
+  "recallAt5": 0.967,
+  "rows": [
+    {
+      "Question": "Pot \u00EEmprumuta c\u0103r\u021Bi dac\u0103 am terminat facultatea anul trecut?",
+      "Expected": "1. Cine poate \u00EEmprumuta",
+      "Place": 1,
+      "FirstScore": 0.644
+    },
+    {
+      "Question": "Un prieten de la alt\u0103 universitate poate lua o carte acas\u0103?",
+      "Expected": "1. Cine poate \u00EEmprumuta",
+      "Place": 1,
+      "FirstScore": 0.583
+    },
+    {
+      "Question": "C\u00E2t cost\u0103 un permis nou dac\u0103 l-am pierdut pe cel vechi?",
+      "Expected": "2. Permisul de bibliotec\u0103",
+      "Place": 1,
+      "FirstScore": 0.573
+    },
+    {
+      "Question": "Pot s\u0103-i dau colegului permisul meu ca s\u0103-mi ia o carte?",
+      "Expected": "2. Permisul de bibliotec\u0103",
+      "Place": 1,
+      "FirstScore": 0.521
+    },
+    {
+      "Question": "Ce document \u00EEmi trebuie ca s\u0103 primesc permisul?",
+      "Expected": "2. Permisul de bibliotec\u0103",
+      "Place": 1,
+      "FirstScore": 0.473
+    },
+    {
+      "Question": "C\u00E2te c\u0103r\u021Bi pot avea \u00EEmprumutate deodat\u0103 ca student la master?",
+      "Expected": "3. Num\u0103rul de c\u0103r\u021Bi \u00EEmprumutate",
+      "Place": 1,
+      "FirstScore": 0.754
+    },
+    {
+      "Question": "Sunt \u00EEn anul 2 la licen\u021B\u0103. Pot lua patru c\u0103r\u021Bi odat\u0103?",
+      "Expected": "3. Num\u0103rul de c\u0103r\u021Bi \u00EEmprumutate",
+      "Place": 1,
+      "FirstScore": 0.661
+    },
+    {
+      "Question": "C\u00E2te c\u0103r\u021Bi poate \u00EEmprumuta un profesor?",
+      "Expected": "3. Num\u0103rul de c\u0103r\u021Bi \u00EEmprumutate",
+      "Place": 1,
+      "FirstScore": 0.652
+    },
+    {
+      "Question": "Pentru c\u00E2te zile \u00EEmprumut o carte?",
+      "Expected": "4. Durata \u00EEmprumutului \u0219i prelungirea",
+      "Place": 1,
+      "FirstScore": 0.711
+    },
+    {
+      "Question": "Pot prelungi \u00EEmprumutul de dou\u0103 ori?",
+      "Expected": "4. Durata \u00EEmprumutului \u0219i prelungirea",
+      "Place": 1,
+      "FirstScore": 0.562
+    },
+    {
+      "Question": "C\u00E2t timp pot \u021Bine un manual cu bulin\u0103 ro\u0219ie?",
+      "Expected": "4. Durata \u00EEmprumutului \u0219i prelungirea",
+      "Place": 1,
+      "FirstScore": 0.541
+    },
+    {
+      "Question": "Pot cere o carte care e \u00EEmprumutat\u0103 de altcineva?",
+      "Expected": "5. Rezerv\u0103ri",
+      "Place": 0,
+      "FirstScore": 0.584
+    },
+    {
+      "Question": "C\u00E2t timp m\u0103 a\u0219teapt\u0103 cartea rezervat\u0103 la ghi\u0219eu?",
+      "Expected": "5. Rezerv\u0103ri",
+      "Place": 1,
+      "FirstScore": 0.625
+    },
+    {
+      "Question": "C\u00E2te rezerv\u0103ri pot avea \u00EEn acela\u0219i timp?",
+      "Expected": "5. Rezerv\u0103ri",
+      "Place": 1,
+      "FirstScore": 0.6
+    },
+    {
+      "Question": "C\u00E2t pl\u0103tesc dac\u0103 aduc cartea cu o s\u0103pt\u0103m\u00E2n\u0103 mai t\u00E2rziu?",
+      "Expected": "6. \u00CEnt\u00E2rzieri \u0219i penalit\u0103\u021Bi",
+      "Place": 1,
+      "FirstScore": 0.589
+    },
+    {
+      "Question": "Ce se \u00EEnt\u00E2mpl\u0103 dac\u0103 \u00EEnt\u00E2rzii dou\u0103 luni cu o carte?",
+      "Expected": "6. \u00CEnt\u00E2rzieri \u0219i penalit\u0103\u021Bi",
+      "Place": 4,
+      "FirstScore": 0.366
+    },
+    {
+      "Question": "Pot rezerva o carte dac\u0103 am o penalitate nepl\u0103tit\u0103?",
+      "Expected": "6. \u00CEnt\u00E2rzieri \u0219i penalit\u0103\u021Bi",
+      "Place": 1,
+      "FirstScore": 0.636
+    },
+    {
+      "Question": "Am v\u0103rsat cafea pe o carte. Ce trebuie s\u0103 fac?",
+      "Expected": "7. C\u0103r\u021Bi pierdute sau deteriorate",
+      "Place": 1,
+      "FirstScore": 0.374
+    },
+    {
+      "Question": "Dac\u0103 subliniez cu creionul \u00EEntr-o carte, e o problem\u0103?",
+      "Expected": "7. C\u0103r\u021Bi pierdute sau deteriorate",
+      "Place": 1,
+      "FirstScore": 0.42
+    },
+    {
+      "Question": "Am voie cu laptopul \u00EEn sala de lectur\u0103?",
+      "Expected": "8. Sala de lectur\u0103",
+      "Place": 1,
+      "FirstScore": 0.61
+    },
+    {
+      "Question": "Pot s\u0103-mi beau apa \u00EEn sala de lectur\u0103?",
+      "Expected": "8. Sala de lectur\u0103",
+      "Place": 1,
+      "FirstScore": 0.602
+    },
+    {
+      "Question": "Pot \u00EEmprumuta acas\u0103 un dic\u021Bionar?",
+      "Expected": "8. Sala de lectur\u0103",
+      "Place": 5,
+      "FirstScore": 0.541
+    },
+    {
+      "Question": "Pot veni cu c\u00E2inele meu \u00EEn bibliotec\u0103?",
+      "Expected": "8. Sala de lectur\u0103",
+      "Place": 1,
+      "FirstScore": 0.621
+    },
+    {
+      "Question": "P\u00E2n\u0103 la ce or\u0103 e deschis\u0103 biblioteca \u00EEn sesiune?",
+      "Expected": "9. Programul bibliotecii",
+      "Place": 1,
+      "FirstScore": 0.702
+    },
+    {
+      "Question": "E deschis\u0103 biblioteca duminica?",
+      "Expected": "9. Programul bibliotecii",
+      "Place": 1,
+      "FirstScore": 0.6
+    },
+    {
+      "Question": "Care e programul \u00EEn vacan\u021Ba de var\u0103?",
+      "Expected": "9. Programul bibliotecii",
+      "Place": 1,
+      "FirstScore": 0.493
+    },
+    {
+      "Question": "C\u00E2te c\u0103r\u021Bi electronice pot \u00EEmprumuta simultan?",
+      "Expected": "10. Acces online \u0219i c\u0103r\u021Bi electronice",
+      "Place": 1,
+      "FirstScore": 0.67
+    },
+    {
+      "Question": "Pot trimite colegilor PDF-ul unei c\u0103r\u021Bi electronice?",
+      "Expected": "10. Acces online \u0219i c\u0103r\u021Bi electronice",
+      "Place": 1,
+      "FirstScore": 0.467
+    },
+    {
+      "Question": "C\u00E2t timp p\u0103streaz\u0103 biblioteca istoricul \u00EEmprumuturilor mele?",
+      "Expected": "11. Date personale",
+      "Place": 1,
+      "FirstScore": 0.644
+    },
+    {
+      "Question": "Cum pot propune bibliotecii s\u0103 cumpere o carte?",
+      "Expected": "12. Sugestii de achizi\u021Bie",
+      "Place": 1,
+      "FirstScore": 0.672
+    }
+  ]
+}

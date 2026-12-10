@@ -5,6 +5,8 @@ using Biblioteca.Models;
 
 public class AskController(DocumentIndex index, [FromKeyedServices("ollama")] IChatClient chat) : Controller
 {
+    private const double MinScore = 0.50;
+
     [HttpGet]
     public IActionResult Index() => View(new AskViewModel());
 
@@ -16,6 +18,14 @@ public class AskController(DocumentIndex index, [FromKeyedServices("ollama")] IC
         var sw = Stopwatch.StartNew();
 
         vm.Sources = await index.SearchAsync(vm.Question, 3, "regulament", ct);
+        vm.Sources = vm.Sources.Where(s => s.Score >= MinScore).ToList();
+
+        if (vm.Sources.Count == 0)
+        {
+            vm.Answer = "Regulamentul nu precizează. Întrebați personalul bibliotecii.";
+            vm.Milliseconds = sw.ElapsedMilliseconds;
+            return View(vm);
+        }
 
         var fragmente = string.Join("\n\n",
             vm.Sources.Select((s, i) => $"[{i + 1}] {s.Title}\n{s.Text}"));

@@ -78,7 +78,7 @@ public class DocumentIndex
                 Source = "carte",
                 Title = $"{b.Title} (ID {b.ID})",
                 Text = text,
-                Embedding = text
+                Embedding = DocumentPrefix + text
             }, ct);
         }
 
@@ -127,7 +127,7 @@ public class DocumentIndex
             Source = "carte",
             Title = $"{b.Title} (ID {b.ID})",
             Text = text,
-            Embedding = text
+            Embedding = DocumentPrefix + text
         }, ct);
     }
 
